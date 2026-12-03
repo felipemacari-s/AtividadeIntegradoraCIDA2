@@ -1,0 +1,167 @@
+
+==============================================================================
+ Q1 – Tipos de variáveis
+==============================================================================
+     Variável                     Tipo                                           Escala de medição
+      Chamado   Identificação/Temporal                         Identificador (sem valor analítico)
+Data_Abertura   Identificação/Temporal                   Temporal (data) – usada na série temporal
+    Categoria Categórica (qualitativa)                                                     Nominal
+   Prioridade Categórica (qualitativa)                              Ordinal (Baixa < Média < Alta)
+        Canal Categórica (qualitativa)                                                     Nominal
+   Interacoes             Quantitativa                                         Discreta (contagem)
+  Reaberturas             Quantitativa                                         Discreta (contagem)
+    Tempo_min             Quantitativa                                Contínua (razão, em minutos)
+   Satisfacao             Quantitativa Discreta ordinal (escala 1 a 5) – tratada como quantitativa
+
+==============================================================================
+ Q2 – Chamados por categoria
+==============================================================================
+           Quantidade  Proporção (%)  % Acumulada
+Categoria                                        
+Login               4          26.67        26.67
+Sistema             4          26.67        53.33
+Pagamento           4          26.67        80.00
+Relatório           3          20.00       100.00
+
+==============================================================================
+ Q3 – Chamados por prioridade
+==============================================================================
+            Quantidade  Proporção (%)  % Acumulada
+Prioridade                                        
+Baixa                4          26.67        26.67
+Média                5          33.33        60.00
+Alta                 6          40.00       100.00
+
+==============================================================================
+ Q4 – Medidas do tempo de atendimento (min)
+==============================================================================
+  n                                      15
+  Média                              125.67
+  Mediana                            110.00
+  Moda                               Amodal
+  Mínimo                              25.00
+  Máximo                             280.00
+  Amplitude                          255.00
+  Variância (amostral)              7292.38
+  Desvio-padrão (amostral)            85.40
+  Coef. de variação (%)               67.95
+  Erro-padrão da média                22.05
+  Q1 (25%)                            50.00
+  Q3 (75%)                           195.00
+  Amplitude interquartil (IQR)       145.00
+  Assimetria                           0.46
+  Curtose (excesso)                   -1.12
+
+Por prioridade:
+            n  Média  Mediana  Mínimo  Máximo  Desvio
+Prioridade                                           
+Baixa       4   32.5     32.5      25      40    6.45
+Média       5   93.0     90.0      60     130   27.75
+Alta        6  215.0    215.0     150     280   46.80
+
+Por categoria:
+           n   Média  Mediana  Mínimo  Máximo  Desvio
+Categoria                                            
+Login      4   37.50     32.5      25      60   15.55
+Pagamento  4  195.00    200.0     130     250   51.96
+Relatório  3  111.67    110.0      75     150   37.53
+Sistema    4  155.00    150.0      40     280  109.70
+
+==============================================================================
+ Q5 – Distribuição do tempo
+==============================================================================
+  Classes (Sturges): 5
+  Assimetria: 0.461 -> levemente assimétrica à direita (positiva)
+  Shapiro-Wilk: W = 0.9215, p = 0.2032 -> compatível com normal (5%)
+
+==============================================================================
+ Q6 – Série temporal (semanal)
+==============================================================================
+                        Chamados  Tempo médio (min)  Satisfação média  Total reaberturas
+Semana 1 (02/11–08/11)         4              82.50              4.00                  3
+Semana 2 (09/11–15/11)         5             127.00              3.20                  5
+Semana 3 (16/11–22/11)         6             153.33              2.83                  8
+
+==============================================================================
+ Q9/Q10 – Regressões lineares
+==============================================================================
+  Interações -> Tempo         y = 33.102x + -22.188 | r = 0.981 | R² = 0.963 | p = 1.08e-10
+  Reaberturas -> Satisfação   y = -1.256x + 4.606 | r = -0.961 | R² = 0.923 | p = 1.29e-08
+
+==============================================================================
+ Q11 – Correlações
+==============================================================================
+             Interações  Reaberturas  Tempo (min)  Satisfação
+Interações        1.000        0.963        0.981      -0.979
+Reaberturas       0.963        1.000        0.973      -0.961
+Tempo (min)       0.981        0.973        1.000      -0.982
+Satisfação       -0.979       -0.961       -0.982       1.000
+
+                      Par  Pearson r  p-valor (r)  Spearman ρ  R² (%)        Interpretação Significativa (5%)
+ Interações × Reaberturas      0.963 9.069614e-09       0.959    92.7 muito forte positiva                Sim
+ Interações × Tempo (min)      0.981 1.075052e-10       0.989    96.3 muito forte positiva                Sim
+  Interações × Satisfação     -0.979 2.571587e-10      -0.979    95.8 muito forte negativa                Sim
+Reaberturas × Tempo (min)      0.973 1.171831e-09       0.954    94.7 muito forte positiva                Sim
+ Reaberturas × Satisfação     -0.961 1.286525e-08      -0.955    92.3 muito forte negativa                Sim
+ Tempo (min) × Satisfação     -0.982 8.747663e-11      -0.979    96.4 muito forte negativa                Sim
+
+==============================================================================
+ Q12 – Proporções (limite = 120 min)
+==============================================================================
+                          Indicador  Quantidade  Total  Proporção (%) IC 95% (Wilson)
+                    Prioridade Alta           6     15          40.00   19.8% – 64.3%
+Chamados reabertos (≥ 1 reabertura)           9     15          60.00   35.7% – 80.2%
+             Tempo acima de 120 min           7     15          46.67   24.8% – 69.9%
+             Satisfação baixa (≤ 2)           5     15          33.33   15.2% – 58.3%
+  Alta prioridade E tempo > 120 min           6     15          40.00   19.8% – 64.3%
+
+Reabertos x não reabertos:
+             Tempo_min         Satisfacao       Interacoes      
+                 count    mean      count  mean      count  mean
+Não reaberto         6   44.17          6  4.67          6  2.00
+Reaberto             9  180.00          9  2.33          9  6.11
+
+==============================================================================
+ Testes de hipóteses
+==============================================================================
+                                 Hipótese (H1)                     Teste  Estatística  p-valor                   Conclusão (α = 5%)
+Tempo de atendimento difere entre prioridades?            Kruskal-Wallis       12.375 0.002055 Rejeita H0 – diferença significativa
+ Tempo de atendimento difere entre categorias?            Kruskal-Wallis        8.775 0.032437 Rejeita H0 – diferença significativa
+     Satisfação de chamados reabertos é menor? Mann-Whitney (unilateral)        1.000 0.001074 Rejeita H0 – diferença significativa
+          Tempo de chamados reabertos é maior? Mann-Whitney (unilateral)       54.000 0.000200 Rejeita H0 – diferença significativa
+
+==============================================================================
+ Q13 – Amostragem
+==============================================================================
+                    População  Amostra aleatória simples  Amostra estratificada
+n                       15.00                       6.00                   6.00
+Tempo médio (min)      125.67                      73.33                 112.50
+Desvio tempo (min)      85.40                      48.34                  90.54
+Satisfação média         3.27                       4.17                   3.33
+% Alta prioridade       40.00                      16.70                  33.30
+% Reabertos             60.00                      33.30                  50.00
+
+  Teste t (média AAS = média populacional?): p = 0.0453
+
+==============================================================================
+ Q14 – Valores atípicos
+==============================================================================
+   Variável  Limite inferior  Limite superior Outliers IQR (chamados) |Z| > 2 (chamados)
+ Interações            -3.50            12.50                  Nenhum             Nenhum
+Reaberturas            -3.00             5.00                  Nenhum             Nenhum
+Tempo (min)          -167.50           412.50                  Nenhum             Nenhum
+ Satisfação            -1.75             8.25                  Nenhum             Nenhum
+
+Prioridade  Limite inferior  Limite superior Outliers
+     Baixa             17.5             47.5   Nenhum
+     Média             22.5            162.5   Nenhum
+      Alta            105.0            325.0   Nenhum
+
+==============================================================================
+ Arquivos gerados
+==============================================================================
+  13 gráficos em: saida/graficos/
+  docx_completo  saida/relatorio/Relatorio_Analitico_Chamados.docx
+  docx_modelo    saida/relatorio/Relatorio_Modelo_Espacos_Graficos.docx
+  markdown       saida/relatorio/Relatorio_Analitico_Chamados.md
+  pdf            saida/relatorio/Relatorio_Analitico_Chamados.pdf
